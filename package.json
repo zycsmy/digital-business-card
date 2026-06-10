@@ -1,0 +1,7 @@
+{
+  "name": "digital-business-card",
+  "version": "1.0.0",
+  "description": "电子名片生成器",
+  "scripts": {},
+  "type": "module"
+}

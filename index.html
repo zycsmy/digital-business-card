@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电子名片 | Digital Business Card</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- 依赖库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- 页面标题 -->
+        <header class="page-header">
+            <h1>电子名片生成器</h1>
+            <p>Digital Business Card Generator</p>
+        </header>
+
+        <main class="main-content">
+            <!-- 左侧：信息填写表单 -->
+            <section class="form-section">
+                <h2>填写信息 / Fill Information</h2>
+
+                <form id="cardForm" class="card-form">
+                    <!-- 照片上传 -->
+                    <div class="form-group photo-group">
+                        <label>证件照 / Photo</label>
+                        <div class="photo-upload" id="photoUpload">
+                            <div class="photo-placeholder">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                <span>点击上传 / Click to upload</span>
+                            </div>
+                            <img id="photoPreview" src="" alt="" style="display: none;">
+                            <input type="file" id="photoInput" accept="image/*" hidden>
+                        </div>
+                    </div>
+
+                    <!-- 基本信息 -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">姓名 / Name <span class="required">*</span></label>
+                            <input type="text" id="name" name="name" placeholder="请输入姓名" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="age">年龄 / Age</label>
+                            <input type="number" id="age" name="age" placeholder="请输入年龄" min="1" max="150">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="company">公司 / Company</label>
+                            <input type="text" id="company" name="company" placeholder="请输入公司名称">
+                        </div>
+                        <div class="form-group">
+                            <label for="position">职位 / Position</label>
+                            <input type="text" id="position" name="position" placeholder="请输入职位">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">电话 / Phone</label>
+                            <input type="tel" id="phone" name="phone" placeholder="请输入电话号码">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">邮箱 / Email</label>
+                            <input type="email" id="email" name="email" placeholder="请输入邮箱地址">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="qq">QQ</label>
+                            <input type="text" id="qq" name="qq" placeholder="请输入QQ号码">
+                        </div>
+                        <div class="form-group">
+                            <label for="wechat">微信 / WeChat</label>
+                            <input type="text" id="wechat" name="wechat" placeholder="请输入微信号">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="industry">行业 / Industry</label>
+                            <input type="text" id="industry" name="industry" placeholder="请输入行业">
+                        </div>
+                        <div class="form-group">
+                            <label for="website">网址 / Website</label>
+                            <input type="url" id="website" name="website" placeholder="请输入网址">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">地址 / Address</label>
+                        <input type="text" id="address" name="address" placeholder="请输入详细地址">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bio">个人简介 / Bio</label>
+                        <textarea id="bio" name="bio" rows="3" placeholder="请输入个人简介"></textarea>
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div class="form-actions">
+                        <button type="button" id="resetBtn" class="btn btn-secondary">重置 / Reset</button>
+                        <button type="button" id="downloadBtn" class="btn btn-primary">下载名片 / Download</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- 右侧：名片预览 -->
+            <section class="preview-section">
+                <h2>名片预览 / Card Preview</h2>
+                <div class="preview-wrapper">
+                    <!-- 名片实际区域（将被导出为图片） -->
+                    <div id="cardArea" class="business-card">
+                        <div class="card-header">
+                            <img id="cardPhoto" src="" alt="" class="card-photo" style="display: none;">
+                            <div class="card-info-header">
+                                <h3 id="cardName" class="card-name">姓名</h3>
+                                <p id="cardPosition" class="card-position"></p>
+                                <p id="cardCompany" class="card-company"></p>
+                            </div>
+                        </div>
+                        <div class="card-divider"></div>
+                        <div class="card-contacts">
+                            <div class="contact-row" id="contactPhone" style="display: none;">
+                                <span class="contact-label">电话 Phone</span>
+                                <span class="contact-value" id="cardPhone"></span>
+                            </div>
+                            <div class="contact-row" id="contactEmail" style="display: none;">
+                                <span class="contact-label">邮箱 Email</span>
+                                <span class="contact-value" id="cardEmail"></span>
+                            </div>
+                            <div class="contact-row" id="contactWechat" style="display: none;">
+                                <span class="contact-label">微信 WeChat</span>
+                                <span class="contact-value" id="cardWechat"></span>
+                            </div>
+                            <div class="contact-row" id="contactQQ" style="display: none;">
+                                <span class="contact-label">QQ</span>
+                                <span class="contact-value" id="cardQQ"></span>
+                            </div>
+                        </div>
+                        <div class="card-divider"></div>
+                        <div class="card-footer">
+                            <div class="card-details" id="cardDetails" style="display: none;">
+                                <p id="cardIndustry" style="display: none;"></p>
+                                <p id="cardAddress" style="display: none;"></p>
+                                <p id="cardWebsite" style="display: none;"></p>
+                                <p id="cardBio" style="display: none;"></p>
+                            </div>
+                            <div id="qrcode" class="card-qrcode"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 底部 -->
+        <footer class="page-footer">
+            <p>Digital Business Card Generator &copy; 2026</p>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

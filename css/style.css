@@ -1,0 +1,638 @@
+/* ===================================
+   全局样式
+   =================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+    background-color: #f9fafb;
+    color: #374151;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ===================================
+   页面标题
+   =================================== */
+.page-header {
+    text-align: center;
+    padding: 30px 0 40px;
+}
+
+.page-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+/* ===================================
+   主内容区域
+   =================================== */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+/* ===================================
+   表单区域
+   =================================== */
+.form-section {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.form-section h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #0f3460;
+}
+
+.card-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #374151;
+}
+
+.required {
+    color: #ef4444;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #374151;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #0f3460;
+    box-shadow: 0 0 0 3px rgba(15, 52, 96, 0.1);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #9ca3af;
+}
+
+/* ===================================
+   照片上传
+   =================================== */
+.photo-group {
+    margin-bottom: 8px;
+}
+
+.photo-upload {
+    width: 100px;
+    height: 100px;
+    border: 2px dashed #d1d5db;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 0.2s;
+}
+
+.photo-upload:hover {
+    border-color: #0f3460;
+}
+
+.photo-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+.photo-placeholder svg {
+    width: 24px;
+    height: 24px;
+}
+
+.photo-upload img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ===================================
+   操作按钮
+   =================================== */
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.btn {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background-color: #0f3460;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+.btn-secondary {
+    background-color: #e5e7eb;
+    color: #374151;
+}
+
+.btn-secondary:hover {
+    background-color: #d1d5db;
+}
+
+/* ===================================
+   预览区域
+   =================================== */
+.preview-section {
+    position: sticky;
+    top: 20px;
+}
+
+.preview-section h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #0f3460;
+}
+
+.preview-wrapper {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: center;
+}
+
+/* ===================================
+   名片样式
+   =================================== */
+.business-card {
+    width: 525px;
+    height: 300px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.card-photo {
+    width: 70px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #e5e7eb;
+}
+
+.card-info-header {
+    flex: 1;
+}
+
+.card-name {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 6px;
+}
+
+.card-position {
+    font-size: 14px;
+    font-weight: 500;
+    color: #16213e;
+    margin-bottom: 2px;
+}
+
+.card-company {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.card-divider {
+    height: 2px;
+    background: linear-gradient(to right, #0f3460, #1a1a2e);
+    margin: 16px 0;
+    border-radius: 1px;
+}
+
+.card-contacts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 24px;
+}
+
+.contact-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.contact-label {
+    font-size: 11px;
+    color: #6b7280;
+}
+
+.contact-value {
+    font-size: 13px;
+    color: #374151;
+    word-break: break-all;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.card-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.card-details p {
+    font-size: 11px;
+    color: #6b7280;
+}
+
+.card-qrcode {
+    width: 70px;
+    height: 70px;
+    margin-left: 20px;
+}
+
+.card-qrcode img {
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+}
+
+/* ===================================
+   页面底部
+   =================================== */
+.page-footer {
+    text-align: center;
+    padding: 40px 0 20px;
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+/* ===================================
+   响应式布局
+   =================================== */
+@media (max-width: 1024px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-section {
+        position: static;
+    }
+
+    .business-card {
+        width: 100%;
+        max-width: 525px;
+        height: auto;
+        aspect-ratio: 3.5 / 2;
+    }
+}
+
+@media (max-width: 640px) {
+    .container {
+        padding: 12px;
+    }
+
+    .form-section,
+    .preview-wrapper {
+        padding: 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .card-contacts {
+        grid-template-columns: 1fr;
+    }
+
+    .business-card {
+        padding: 20px;
+    }
+
+    .card-name {
+        font-size: 18px;
+    }
+}
+
+/* ===================================
+   电子名片展示页样式
+   =================================== */
+.card-view-container {
+    max-width: 600px;
+}
+
+.loading-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: #6b7280;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #e5e7eb;
+    border-top-color: #0f3460;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 16px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.error-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: #ef4444;
+}
+
+.card-view-content {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.card-display {
+    padding: 20px 0;
+}
+
+.card-display-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.display-photo {
+    width: 80px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #e5e7eb;
+}
+
+.display-info-header {
+    flex: 1;
+}
+
+.display-name {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 6px;
+}
+
+.display-position {
+    font-size: 14px;
+    font-weight: 500;
+    color: #16213e;
+    margin-bottom: 2px;
+}
+
+.display-company {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.card-display-divider {
+    height: 2px;
+    background: linear-gradient(to right, #0f3460, #1a1a2e);
+    margin: 20px 0;
+    border-radius: 1px;
+}
+
+.card-display-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.contact-icon {
+    font-size: 14px;
+    color: #0f3460;
+    width: 20px;
+    text-align: center;
+}
+
+.contact-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.contact-item .contact-label {
+    font-size: 11px;
+    color: #6b7280;
+}
+
+.contact-item .contact-value {
+    font-size: 14px;
+    color: #374151;
+    word-break: break-all;
+}
+
+.copy-btn {
+    padding: 4px 10px;
+    background: #f3f4f6;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-size: 11px;
+    color: #374151;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.copy-btn:hover {
+    background: #e5e7eb;
+}
+
+.card-display-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.card-display-details p {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.card-display-details a {
+    color: #0f3460;
+    text-decoration: none;
+}
+
+.card-display-details a:hover {
+    text-decoration: underline;
+}
+
+.card-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.card-actions .btn {
+    padding: 12px 24px;
+}
+
+.card-actions .btn-secondary {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* Toast 提示 */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #1a1a2e;
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 1000;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* 展示页响应式 */
+@media (max-width: 640px) {
+    .card-view-container {
+        padding: 12px;
+    }
+
+    .card-view-content {
+        padding: 20px;
+    }
+
+    .card-display-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .contact-item {
+        flex-wrap: wrap;
+    }
+
+    .copy-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .card-actions {
+        flex-direction: column;
+    }
+
+    .display-name {
+        font-size: 22px;
+    }
+}
+
